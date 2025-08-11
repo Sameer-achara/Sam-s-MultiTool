@@ -1,0 +1,231 @@
+import math
+import random
+import emoji
+
+# ---------------- QUIZ ----------------
+def quiz():
+    print("Welcome To Computer Quiz")
+    print("Max Marks: 16")
+    print("Every Question Have Equal Marks")
+
+    name = input("Enter Your Name: ")
+    rollno = input("Enter Your Roll NO.: ")
+    score = 0
+
+    print("The full form of CPU:")
+    option = int(input("1) Dots \n2) Central program unit \n3) Central processing unit \n4) Computer program unit\n"))
+    if option == 3:
+        print(emoji.emojize("correct! :boom:", language='alias'))
+        score += 4
+    else:
+        print(emoji.emojize("incorrect :pensive:", language='alias'))
+
+    print("What is the complete form of E-Mitra?")
+    option = int(input("1) Employer Mitra\n2) Emergency Mitra\n3) Electronic Mitra \n4) None Of The Above\n"))
+    if option == 3:
+        print(emoji.emojize("correct! :boom:", language='alias'))
+        score += 4
+    else:
+        print(emoji.emojize("incorrect :pensive:", language='alias'))
+
+    print("What does the comment give for a cell entry to show on the screen?")
+    option = int(input("1) Comment \n2) Indicator \n3) Picture \n4) None of these\n"))
+    if option == 1:
+        print(emoji.emojize("correct! :boom:", language='alias'))
+        score += 4
+    else:
+        print(emoji.emojize("incorrect :pensive:", language='alias'))
+
+    print("How is the resolution of the screen shown?")
+    option = int(input("1) Dots \n2) Colors \n3) Pixels per inch \n4) Dot per inch\n"))
+    if option == 3:
+        print(emoji.emojize("correct! :boom:", language='alias'))
+        score += 4
+    else:
+        print(emoji.emojize("incorrect :pensive:", language='alias'))
+
+    print(emoji.emojize(f"Total Correct Ans. is {score} :wink:", language='alias'))
+    per = (score / 16) * 100
+    print(emoji.emojize(f"Your Percentage is: {per}% :tada:", language='alias'))
+
+    if per == 100:
+        print("Perfect Score! 🔥")
+    elif per >= 75:
+        print("Great job! 👍")
+    else:
+        print("Keep practicing! 💪")
+
+# ---------------- CALCULATOR ----------------
+def calculator():
+    def algebric_operation():
+        a = float(input("Enter the Value of a: "))
+        b = float(input("Enter the Value of b: "))
+        userinput = input("Enter the Operation (+,-,*,/): ")
+        if userinput == '+':
+            print("The Addition is:", a+b)
+        elif userinput == '-':
+            print("The Subtraction is:", a-b)
+        elif userinput == '*':
+            print("The Multiplication is:", a*b)
+        elif userinput == '/':
+            if b == 0:
+                print("Invalid! Denominator Can't be 0")
+            else:
+                print("The Division is:", a/b)
+        else:
+            print("Sorry! Choose the correct operation")
+
+    def trigo_operation():
+        userinput = input("Select the operation (sin/cos/tan/log/sqrt/power): ").lower()
+        if userinput == 'sin':
+            angle = float(input("Enter the Angle: "))
+            print(math.sin(math.radians(angle)))
+        elif userinput == 'cos':
+            angle = float(input("Enter the Angle: "))
+            print(math.cos(math.radians(angle)))
+        elif userinput == 'tan':
+            angle = float(input("Enter the Angle: "))
+            print(math.tan(math.radians(angle)))
+        elif userinput == 'log':
+            x = float(input("Enter the Value: "))
+            if x > 0:
+                print(math.log(x))
+            else:
+                print("ERROR! Negative number not allowed")
+        elif userinput == 'sqrt':
+            y = float(input("Enter the Value: "))
+            if y >= 0:
+                print("Square Root:", math.sqrt(y))
+            else:
+                print("ERROR! Negative number doesn't have sqrt value")
+        elif userinput == 'power':
+            base = float(input("Enter the Base: "))
+            exp = float(input("Enter the Exponent: "))
+            print(f"{base}^{exp} =", math.pow(base, exp))
+        else:
+            print("Invalid operation")
+
+    def conversion_operator():
+        print("1. cm <-> inch")
+        print("2. kg <-> lb")
+        print("3. Celsius <-> Fahrenheit")
+        choice = int(input("Enter your choice: "))
+        if choice == 1:
+            unit = input("Convert to (cm/inch): ").lower()
+            value = float(input("Enter value: "))
+            if unit == 'cm':
+                print("Length in cm:", value * 2.54)
+            elif unit == 'inch':
+                print("Length in inch:", value / 2.54)
+            else:
+                print("Invalid Unit!")
+        elif choice == 2:
+            unit = input("Convert to (kg/lb): ").lower()
+            value = float(input("Enter value: "))
+            if unit == 'kg':
+                print("Weight in kg:", value / 2.20462)
+            elif unit == 'lb':
+                print("Weight in lb:", value * 2.20462)
+            else:
+                print("Invalid Unit!")
+        elif choice == 3:
+            unit = input("Convert to (c/f): ").lower()
+            value = float(input("Enter value: "))
+            if unit == 'c':
+                print("Temp in °C:", (value - 32) * 5/9)
+            elif unit == 'f':
+                print("Temp in °F:", (value * 9/5) + 32)
+            else:
+                print("Invalid Unit!")
+        else:
+            print("Invalid Choice!")
+
+    while True:
+        print("\n========== Smart CLI Calculator ==========")
+        print("1. Basic Arithmetic (+, -, *, /)")
+        print("2. Scientific Functions (sin, cos, log, sqrt, power)")
+        print("3. Unit Conversion (cm<->inch, kg<->lb, Celsius<->Fahrenheit)")
+        print("4. Exit")
+        choice = input("Enter your choice (1-4): ")
+        if choice == "1":
+            algebric_operation()
+        elif choice == "2":
+            trigo_operation()
+        elif choice == "3":
+            conversion_operator()
+        elif choice == "4":
+            print("Exiting Calculator...")
+            break
+        else:
+            print("Invalid choice!")
+
+# ---------------- GAME ----------------
+def game():
+    def check(user, comp):
+        if user == comp:
+            return 0
+        elif (user == 0 and comp == 2) or (user == 1 and comp == 0) or (user == 2 and comp == 1):
+            return 1
+        else:
+            return -1
+
+    compscore = 0
+    userscore = 0
+    round_no = 0
+    name = input("Enter your name: ")
+    print("OK!", name)
+    print("You are ready to play Rock, Paper, Scissors!")
+
+    while True:
+        comp = random.randint(0, 2)
+        user = int(input("Choose: 0 for Rock, 1 for Paper, 2 for Scissors:\n"))
+        score = check(user, comp)
+        choices = ["Rock 🪨", "Paper 📄", "Scissors ✂️"]
+        print("Computer:", choices[comp])
+        print("User:", choices[user])
+        if score == 1:
+            print(emoji.emojize(f"You Win! {name} :trophy:", language='alias'))
+            userscore += 1
+        elif score == 0:
+            print("It's a Tie,", name)
+        else:
+            print(emoji.emojize(f"You Lose! {name} :pensive:", language='alias'))
+            compscore += 1
+        round_no += 1
+        again = input("Do you want to play again? (y/n): ").lower()
+        if again != 'y':
+            print("Thanks for playing,", name)
+            print("============== Scorecard ==============")
+            print("Total Rounds:", round_no)
+            print("You Won:", userscore, "rounds")
+            print("Computer Won:", compscore, "rounds")
+            if compscore > userscore:
+                print(emoji.emojize("Computer is Overall Winner :disappointed:", language='alias'))
+            elif userscore > compscore:
+                print(emoji.emojize("You Are Overall Winner :100:", language='alias'))
+            else:
+                print("It's a Tie Overall!")
+            break
+
+# ---------------- MAIN MENU ----------------
+def sam():
+    while True:
+        print("\n=== Game & Tools Hub ===")
+        print("1. Rock Paper Scissors")
+        print("2. CLI Calculator")
+        print("3. Quiz")
+        print("4. Exit")
+        choice = input("Choose an option: ")
+        if choice == "1":
+            game()
+        elif choice == "2":
+            calculator()
+        elif choice == "3":
+            quiz()
+        elif choice == "4":
+            print("Goodbye! 👋")
+            break
+        else:
+            print("Invalid choice, try again.")
+
+sam()
